@@ -12,10 +12,11 @@ const SubmitButton: React.FC<SubmitButtonProps> = ({ onClick, disabled, isLoadin
     <button
       onClick={onClick}
       disabled={disabled}
-      className={`flex items-center justify-center px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 transform ${
+      className={`flex items-center justify-center px-10 py-5 rounded-2xl font-extrabold text-xl transition-all duration-300 transform tracking-wide shadow-xl border-2 border-transparent focus:outline-none focus:ring-4 focus:ring-purple-400/40 active:scale-95 select-none
+        ${
         disabled 
-          ? 'bg-gray-700 text-gray-500 cursor-not-allowed' 
-          : 'bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 text-white hover:from-purple-700 hover:via-pink-700 hover:to-blue-700 hover:scale-105 shadow-lg hover:shadow-2xl'
+          ? 'bg-gray-700 text-gray-400 cursor-not-allowed shadow-none' 
+          : 'bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 text-white hover:from-purple-700 hover:via-pink-700 hover:to-blue-700 hover:scale-105 shadow-2xl border-purple-500/40'
       }`}
     >
       {isLoading ? (

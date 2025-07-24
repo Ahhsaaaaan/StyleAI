@@ -1,0 +1,1 @@
+// This file is now empty. The agent definition has been moved to celebrityMatcherAgentDef.ts to avoid circular reference/type errors. 

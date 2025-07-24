@@ -8,65 +8,37 @@ interface HeightWeightInputsProps {
 }
 
 const HeightWeightInputs: React.FC<HeightWeightInputsProps> = ({ formData, onChange }) => {
-  // Prevent scroll from changing number input values
-  const handleWheel = (e: React.WheelEvent<HTMLInputElement>) => {
-    e.currentTarget.blur();
-  };
-
-  // Prevent arrow keys from changing values when not focused
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-      e.preventDefault();
-    }
-  };
-
   return (
-    <div className="space-y-6">
-      {/* Height Input */}
-      <div className="space-y-3">
-        <label className="flex items-center text-sm font-medium text-gray-200">
-          <Ruler className="w-4 h-4 mr-2" />
+    <div className="space-y-8">
+      <div className="mb-8 bg-gray-800/80 rounded-2xl shadow-lg p-6 border border-purple-500/30 hover:border-purple-400 transition-all">
+        <label className="block text-purple-200 font-bold mb-3 flex items-center text-lg">
+          <Ruler className="w-6 h-6 text-purple-400 mr-2" />
           Height (cm)
         </label>
-        <div className="flex items-center space-x-3">
-          <div className="flex-1">
-            <input
-              type="number"
-              placeholder="170"
-              value={formData.height}
-              onChange={(e) => onChange('height', Number(e.target.value))}
-              onWheel={handleWheel}
-              onKeyDown={handleKeyDown}
-              className="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors text-white placeholder-gray-400"
-            />
-          </div>
-        </div>
-        <p className="text-xs text-gray-400">
-          Enter height in centimeters
-        </p>
+        <input
+          type="number"
+          min={0}
+          className="w-full rounded-xl bg-gray-900 text-white border-2 border-purple-500/40 p-4 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all shadow-inner placeholder-gray-400"
+          placeholder="Enter height in centimeters"
+          value={formData.height || ''}
+          onChange={e => onChange('height', Number(e.target.value))}
+        />
+        <p className="text-gray-300 text-base mt-2">Enter height in centimeters</p>
       </div>
-      {/* Weight Input */}
-      <div className="space-y-3">
-        <label className="flex items-center text-sm font-medium text-gray-200">
-          <Weight className="w-4 h-4 mr-2" />
+      <div className="mb-8 bg-gray-800/80 rounded-2xl shadow-lg p-6 border border-purple-500/30 hover:border-purple-400 transition-all">
+        <label className="block text-purple-200 font-bold mb-3 flex items-center text-lg">
+          <Weight className="w-6 h-6 text-purple-400 mr-2" />
           Weight (kg)
         </label>
-        <div className="flex items-center space-x-3">
-          <div className="flex-1">
-            <input
-              type="number"
-              placeholder="70"
-              value={formData.weight}
-              onChange={(e) => onChange('weight', Number(e.target.value))}
-              onWheel={handleWheel}
-              onKeyDown={handleKeyDown}
-              className="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-colors text-white placeholder-gray-400"
-            />
-          </div>
-        </div>
-        <p className="text-xs text-gray-400">
-          Enter your current weight in kilograms
-        </p>
+        <input
+          type="number"
+          min={0}
+          className="w-full rounded-xl bg-gray-900 text-white border-2 border-purple-500/40 p-4 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all shadow-inner placeholder-gray-400"
+          placeholder="Enter weight in kilograms"
+          value={formData.weight || ''}
+          onChange={e => onChange('weight', Number(e.target.value))}
+        />
+        <p className="text-gray-300 text-base mt-2">Enter your current weight in kilograms</p>
       </div>
     </div>
   );

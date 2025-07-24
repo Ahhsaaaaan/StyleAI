@@ -22,7 +22,7 @@ http.route({
       }
       
       // Generate upload URL and upload the file
-      const uploadUrl = await ctx.runMutation(api.styleAnalysis.generateUploadUrl);
+      const uploadUrl = await ctx.storage.generateUploadUrl();
       
       // Upload file using fetch
       const uploadResponse = await fetch(uploadUrl, {
@@ -36,16 +36,21 @@ http.route({
       }
       
       const { storageId } = await uploadResponse.json();
+      const imageUrl = await ctx.storage.getUrl(storageId as Id<"_storage">);
       
-      // Create analysis with AI
-      const analysis = await ctx.runAction(api.styleAnalysis.createAnalysisWithAI, {
-        imageStorageId: storageId as Id<"_storage">,
-        userId: userId as Id<'users'>,
+      if (!imageUrl) {
+        throw new Error("Failed to get image URL");
+      }
+
+      // Run the celebrity matching agent
+      const results = await ctx.runAction(api.celebrityMatcher.default, {
+        userId: userId as Id<"users">,
+        imageUrl,
         height,
         weight,
       });
       
-      return new Response(JSON.stringify(analysis), {
+      return new Response(JSON.stringify(results), {
         status: 200,
         headers: {
           "Content-Type": "application/json",
