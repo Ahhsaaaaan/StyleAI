@@ -20,6 +20,7 @@ const AuthPrompt: React.FC = () => {
             <h1 className="text-4xl font-bold gradient-text">
               StyleAI
             </h1>
+            
           </div>
           
           {/* Welcome Message */}
